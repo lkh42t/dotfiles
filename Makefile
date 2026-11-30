@@ -1,4 +1,4 @@
-XDG_CONFIG_TARGETS := efm-langserver fontconfig git nvim tmux
+XDG_CONFIG_TARGETS := efm-langserver git nvim tmux
 ALL_TARGETS := $(XDG_CONFIG_TARGETS)
 ALL_TARGETS += vim zsh
 

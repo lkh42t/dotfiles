@@ -1,6 +1,8 @@
 KWRITECONFIG := kwriteconfig6
 QDBUS := qdbus6
 
+XDG_CONFIG_TARGETS := fontconfig plasma-workspace xdg-desktop-portal
+
 PLASMA_SETTINGS := \
 	baloofilerc \
 	kcminputrc \
@@ -10,14 +12,15 @@ PLASMA_SETTINGS := \
 	powerdevilrc
 APPS := dolphin konsole
 
-.PHONY: all plasma $(PLASMA_SETTINGS) $(APPS)
+.PHONY: all plasma $(XDG_CONFIG_TARGETS) $(PLASMA_SETTINGS) $(APPS)
 
 all: plasma $(APPS)
 
-plasma: config-home $(PLASMA_SETTINGS)
-	ln -sf $(abspath plasma-workspace) $(XDG_CONFIG_HOME)
-	ln -sf $(abspath xdg-desktop-portal) $(XDG_CONFIG_HOME)
+plasma: $(XDG_CONFIG_TARGETS) $(PLASMA_SETTINGS)
 	$(QDBUS) org.kde.KWin /KWin reconfigure
+
+$(XDG_CONFIG_TARGETS): config-home
+	ln -sf $(abspath $@) $(XDG_CONFIG_HOME)
 
 baloofilerc:
 	$(KWRITECONFIG) --file $@ --group General --key 'only basic indexing' --type bool true
