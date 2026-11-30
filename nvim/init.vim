@@ -79,7 +79,6 @@ Plug 'itchyny/lightline.vim'
 " language support
 Plug 'dart-lang/dart-vim-plugin'
 Plug 'hashivim/vim-terraform'
-Plug 'Vimjas/vim-python-pep8-indent'
 
 " editor enhancement
 Plug 'airblade/vim-gitgutter'
@@ -184,6 +183,12 @@ endif
 
 " LaTeX
 let g:tex_flavor = 'latex'
+
+" Python
+let g:python_indent = {}
+let g:python_indent.open_paren = 'shiftwidth()'
+let g:python_indent.continue = 'shiftwidth()'
+let g:python_indent.closed_paren_align_last_line = v:false
 
 " color scheme
 set termguicolors " use 24-bit true color
