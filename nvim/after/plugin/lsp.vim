@@ -188,21 +188,6 @@ if executable('rust-analyzer')
 endif
 " }}}
 
-" terraformls {{{
-if executable('terraform-ls')
-  autocmd User lsp_setup call lsp#register_server({
-        \ 'name': 'terraformls',
-        \ 'cmd': {server_info->['terraform-ls', 'serve']},
-        \ 'allowlist': ['terraform', 'terraform-vars'],
-        \ 'initialization_options': {
-        \   'terraform': {
-        \     'path': exepath('tofu'),
-        \   },
-        \ },
-        \})
-endif
-" }}}
-
 " texlab {{{
 if executable('texlab')
   autocmd User lsp_setup call lsp#register_server({
@@ -218,6 +203,16 @@ if executable('texlab')
         \     'chktex': {'onOpenAndSave': v:true},
         \   },
         \ },
+        \})
+endif
+" }}}
+
+" tofu_ls {{{
+if executable('tofu-ls')
+  autocmd User lsp_setup call lsp#register_server({
+        \ 'name': 'tofu_ls',
+        \ 'cmd': {server_info->['tofu-ls', 'serve']},
+        \ 'allowlist': ['opentofu', 'opentofu-vars', 'terraform', 'terraform-vars'],
         \})
 endif
 " }}}
