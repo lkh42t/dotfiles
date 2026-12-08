@@ -255,8 +255,8 @@ if has('nvim')
 else
   augroup VimTerminal
     autocmd!
-    " :help default-autocmds
-    autocmd TerminalOpen * setl noma ul=0 tw=0 nowrap nolist nonu nornu nolist scl=no fdc=0
+    " neovim's :help default-autocmds
+    autocmd TerminalOpen * setl noma ul=-1 tw=0 nowrap nolist nonu nornu nolist scl=no fdc=0
     " hide end-of-buffer chars and colorcolumn
     autocmd TerminalOpen * setl fcs=eob:\  cc=
     " allow to use Ctrl-C to send SIGINT in normal mode
