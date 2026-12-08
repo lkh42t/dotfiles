@@ -181,15 +181,6 @@ if has('nvim')
   set inccommand=split
 endif
 
-" LaTeX
-let g:tex_flavor = 'latex'
-
-" Python
-let g:python_indent = {}
-let g:python_indent.open_paren = 'shiftwidth()'
-let g:python_indent.continue = 'shiftwidth()'
-let g:python_indent.closed_paren_align_last_line = v:false
-
 " color scheme
 set termguicolors " use 24-bit true color
 set background=dark
@@ -203,6 +194,17 @@ augroup custom_ayu_colors
   autocmd ColorScheme ayu call s:custom_ayu_colors()
 augroup END
 colorscheme ayu
+" }}}
+
+" Language Settings {{{
+" LaTeX
+let g:tex_flavor = 'latex'
+
+" Python
+let g:python_indent = {}
+let g:python_indent.open_paren = 'shiftwidth()'
+let g:python_indent.continue = 'shiftwidth()'
+let g:python_indent.closed_paren_align_last_line = v:false
 " }}}
 
 " Keymaps {{{
