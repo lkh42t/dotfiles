@@ -71,6 +71,12 @@ autocmd VimEnter * if len(filter(values(g:plugs), '!isdirectory(v:val.dir)'))
       \ | PlugInstall --sync | source $MYVIMRC
       \ | endif
 
+" https://github.com/junegunn/vim-plug/wiki/tips#conditional-activation
+function! Cond(cond, ...) abort
+  let l:opts = get(a:000, 0, {})
+  return a:cond ? l:opts : extend(l:opts, { 'on': [], 'for': [] })
+endfunction
+
 call plug#begin()
 " editor scheme
 Plug 'Luxed/ayu-vim'
@@ -89,37 +95,31 @@ Plug 'tpope/vim-commentary'
 Plug 'tpope/vim-fugitive'
 Plug 'tpope/vim-repeat'
 Plug 'tpope/vim-surround'
-if has('nvim')
-  Plug 'romus204/tree-sitter-manager.nvim'
-  Plug 'nvim-treesitter/nvim-treesitter-textobjects'
-endif
-if !has('nvim-0.9')
-  if has('patch-9.0.1799')
-    packadd! editorconfig
-  else
-    Plug 'editorconfig/editorconfig-vim'
-  endif
+
+" tree-sitter
+Plug 'romus204/tree-sitter-manager.nvim', Cond(has('nvim'))
+Plug 'nvim-treesitter/nvim-treesitter-textobjects', Cond(has('nvim'))
+
+" editorconfig
+Plug 'editorconfig/editorconfig-vim', Cond(!has('nvim-0.9') && !has('patch-9.0.1799'))
+if !has('nvim-0.9') && has('patch-9.0.1799')
+  packadd! editorconfig
 endif
 
 " language server and completion
-if has('nvim-0.5')
-  " LSP plugins
-  Plug 'neovim/nvim-lspconfig'
-  Plug 'ray-x/lsp_signature.nvim'
-  " completion plugins
-  Plug 'hrsh7th/nvim-cmp'
-  Plug 'hrsh7th/cmp-buffer'
-  Plug 'hrsh7th/cmp-nvim-lsp'
-  Plug 'hrsh7th/cmp-path'
-else
-  " LSP plugins
-  Plug 'prabirshrestha/vim-lsp'
-  " completion plugins
-  Plug 'prabirshrestha/asyncomplete.vim'
-  Plug 'prabirshrestha/asyncomplete-buffer.vim'
-  Plug 'prabirshrestha/asyncomplete-file.vim'
-  Plug 'prabirshrestha/asyncomplete-lsp.vim'
-endif
+" neovim 0.5+
+Plug 'neovim/nvim-lspconfig', Cond(has('nvim-0.5'))
+Plug 'ray-x/lsp_signature.nvim', Cond(has('nvim-0.5'))
+Plug 'hrsh7th/nvim-cmp', Cond(has('nvim-0.5'))
+Plug 'hrsh7th/cmp-buffer', Cond(has('nvim-0.5'))
+Plug 'hrsh7th/cmp-nvim-lsp', Cond(has('nvim-0.5'))
+Plug 'hrsh7th/cmp-path', Cond(has('nvim-0.5'))
+" vim
+Plug 'prabirshrestha/vim-lsp', Cond(!has('nvim-0.5'))
+Plug 'prabirshrestha/asyncomplete.vim', Cond(!has('nvim-0.5'))
+Plug 'prabirshrestha/asyncomplete-buffer.vim', Cond(!has('nvim-0.5'))
+Plug 'prabirshrestha/asyncomplete-file.vim', Cond(!has('nvim-0.5'))
+Plug 'prabirshrestha/asyncomplete-lsp.vim', Cond(!has('nvim-0.5'))
 
 call plug#end()
 " }}}
