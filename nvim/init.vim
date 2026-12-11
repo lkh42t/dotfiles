@@ -110,10 +110,6 @@ endif
 " neovim 0.5+
 Plug 'neovim/nvim-lspconfig', Cond(has('nvim-0.5'))
 Plug 'ray-x/lsp_signature.nvim', Cond(has('nvim-0.5'))
-Plug 'hrsh7th/nvim-cmp', Cond(has('nvim-0.5'))
-Plug 'hrsh7th/cmp-buffer', Cond(has('nvim-0.5'))
-Plug 'hrsh7th/cmp-nvim-lsp', Cond(has('nvim-0.5'))
-Plug 'hrsh7th/cmp-path', Cond(has('nvim-0.5'))
 " vim
 Plug 'prabirshrestha/vim-lsp', Cond(!has('nvim-0.5'))
 Plug 'prabirshrestha/asyncomplete.vim', Cond(!has('nvim-0.5'))
@@ -168,6 +164,10 @@ set listchars=tab:‣\ ,space:•
 " completion
 set shortmess+=c
 set completeopt=fuzzy,menu,menuone,noselect,popup
+if has('nvim-0.12')
+  set complete=.,o
+  set autocomplete
+endif
 
 " indent
 set expandtab     " use spaces instead of tabs
