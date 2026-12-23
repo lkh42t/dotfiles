@@ -1,3 +1,17 @@
+vim.api.nvim_create_autocmd("User", {
+  pattern = "TSUpdate",
+  callback = function()
+    local parsers = require("nvim-treesitter.parsers")
+    parsers.tmux = {
+      install_info = {
+        url = "https://github.com/Freed-Wu/tree-sitter-tmux",
+        generate = true,
+        queries = "queries",
+      },
+    }
+  end,
+})
+
 local parsers = {
   -- filetype-agnostic
   "comment",
@@ -22,13 +36,7 @@ local parsers = {
   "yaml",
   "zsh",
 }
-local bundled_parsers = { "c", "lua", "markdown", "markdown_inline", "query", "vim", "vimdoc" }
-require("tree-sitter-manager").setup({
-  auto_install = true,
-  ensure_installed = parsers,
-  -- prefer bundled versions
-  assume_installed = bundled_parsers,
-})
+require("nvim-treesitter").install(parsers)
 require("nvim-treesitter-textobjects").setup({
   select = {
     lookahead = true,

@@ -97,7 +97,7 @@ Plug 'tpope/vim-repeat'
 Plug 'tpope/vim-surround'
 
 " tree-sitter
-Plug 'romus204/tree-sitter-manager.nvim', Cond(has('nvim'))
+Plug 'nvim-treesitter/nvim-treesitter', Cond(has('nvim'), { 'do': ':TSUpdate' })
 Plug 'nvim-treesitter/nvim-treesitter-textobjects', Cond(has('nvim'))
 
 " editorconfig
