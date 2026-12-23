@@ -47,14 +47,12 @@ require("nvim-treesitter-textobjects").setup({
 })
 
 local function start_treesitter(buf, lang)
-  local parser = vim.treesitter.get_parser(buf, lang, { error = false })
-  if parser ~= nil then
+  if vim.treesitter.language.add(lang) then
     vim.treesitter.start(buf)
-    if vim.treesitter.query.get(parser:lang(), "indents") then
+    if vim.treesitter.query.get(lang, "indents") then
       vim.bo[buf].indentexpr = 'v:lua.require("nvim-treesitter").indentexpr()'
     end
   end
-  return parser ~= nil
 end
 
 vim.api.nvim_create_autocmd("FileType", {
@@ -65,7 +63,9 @@ vim.api.nvim_create_autocmd("FileType", {
     end
 
     local buf = ev.buf
-    if not start_treesitter(buf, lang) then
+    if vim.treesitter.language.add(lang) then
+      start_treesitter(buf, lang)
+    else
       require("nvim-treesitter").install({ lang }):await(function()
         start_treesitter(buf, lang)
       end)
