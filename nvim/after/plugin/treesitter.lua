@@ -65,7 +65,7 @@ vim.api.nvim_create_autocmd("FileType", {
     local buf = ev.buf
     if vim.treesitter.language.add(lang) then
       start_treesitter(buf, lang)
-    else
+    elseif require("nvim-treesitter.parsers")[lang] ~= nil then
       require("nvim-treesitter").install({ lang }):await(function()
         start_treesitter(buf, lang)
       end)
